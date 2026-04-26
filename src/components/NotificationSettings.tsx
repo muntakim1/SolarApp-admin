@@ -56,7 +56,7 @@ export function NotificationSettings() {
           {!browserNotificationsEnabled && (
             <button
               onClick={handleEnableBrowserNotifications}
-              className="px-3 py-1 bg-[#FF5A5A] text-white text-sm rounded-md hover:bg-[#ff4040] transition-colors"
+              className="px-3 py-1 bg-[#FFD400] text-[#111111] text-sm rounded-md hover:bg-[#E6BE00] transition-colors"
             >
               Enable
             </button>

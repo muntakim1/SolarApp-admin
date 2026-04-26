@@ -6,10 +6,10 @@ import { Card } from '@/components/Card';
 import { Button } from '@/components/Button';
 import { Badge, getStatusBadgeVariant } from '@/components/Badge';
 import { formatCurrency, getStatusLabel } from '@/utils/format';
-import type { Order, PaginatedResponse } from '@/types';
+import type { OrderDetail, PaginatedResponse } from '@/types';
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<OrderDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -72,7 +72,7 @@ export default function OrdersPage() {
             <select
               value={statusFilter}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF5A5A] focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FFD400] focus:border-transparent"
             >
               <option value="">All Statuses</option>
               <option value="pending">Pending</option>
@@ -95,7 +95,7 @@ export default function OrdersPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF5A5A] focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FFD400] focus:border-transparent"
             />
           </div>
         </div>
@@ -107,7 +107,7 @@ export default function OrdersPage() {
 
         {loading ? (
           <div className="flex justify-center items-center py-12">
-            <div className="w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
           </div>
         ) : orders.length === 0 ? (
           <div className="text-center py-12 text-gray-600">No orders found</div>
@@ -140,7 +140,7 @@ export default function OrdersPage() {
                 <tbody className="divide-y divide-gray-200">
                   {orders.map((order) => (
                     <tr key={order.id} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-6 py-4 text-sm font-medium text-[#FF5A5A]">{order.order_number}</td>
+                      <td className="px-6 py-4 text-sm font-medium text-[#FFD400]">{order.order_number}</td>
                       <td className="px-6 py-4 text-sm text-gray-900">
                         {order.user?.full_name || 'Unknown'}
                         <div className="text-xs text-gray-500">{order.user?.email}</div>

@@ -7,7 +7,7 @@ import { ArrowLeft, Package, MapPin, Phone, Mail } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { Badge, getStatusBadgeVariant } from '@/components/Badge';
 import { Button } from '@/components/Button';
-import { Order, OrderItem } from '@/types';
+import { Order, OrderItem, OrderDetail } from '@/types';
 import { formatCurrency, formatDate } from '@/utils/format';
 
 export default function OrderDetailPage() {
@@ -15,7 +15,7 @@ export default function OrderDetailPage() {
   const router = useRouter();
   const id = params.id as string;
 
-  const [order, setOrder] = useState<(Order & { items: OrderItem[] }) | null>(null);
+  const [order, setOrder] = useState<OrderDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('');
@@ -56,7 +56,7 @@ export default function OrderDetailPage() {
 
       const data = await response.json();
       if (data.success) {
-        setOrder({ ...order, status: newStatus });
+        setOrder({ ...order, status: newStatus as any });
         setStatusFilter('');
       } else {
         alert(data.error);
@@ -71,7 +71,7 @@ export default function OrderDetailPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-12">
-        <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+        <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -94,14 +94,14 @@ export default function OrderDetailPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <Link href="/dashboard/orders" className="text-[#FF5A5A] hover:text-[#ff4040] font-medium text-sm mb-2 inline-flex items-center gap-2">
+          <Link href="/dashboard/orders" className="text-[#FFD400] hover:text-[#E6BE00] font-medium text-sm mb-2 inline-flex items-center gap-2">
             <ArrowLeft className="w-4 h-4" />
             Back to Orders
           </Link>
           <h1 className="text-3xl font-bold text-gray-900 mt-2">Order {order.order_number}</h1>
         </div>
         <div className="text-right">
-          <p className="text-sm text-gray-600">Ordered on {formatDate(new Date(order.created_at))}</p>
+          <p className="text-sm text-gray-600">Ordered on {formatDate(order.created_at as string)}</p>
           <Badge variant={getStatusBadgeVariant(order.status)} className="mt-2">
             {order.status}
           </Badge>
@@ -114,8 +114,8 @@ export default function OrderDetailPage() {
           {/* Order Items */}
           <Card title="Order Items">
             <div className="space-y-4">
-              {order.order_items && order.order_items.length > 0 ? (
-                order.order_items.map((item: any) => (
+              {order.items && order.items.length > 0 ? (
+                order.items.map((item: any) => (
                   <div key={item.id} className="flex items-start gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
                     <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center flex-shrink-0">
                       {item.product?.images?.[0] ? (
@@ -148,21 +148,21 @@ export default function OrderDetailPage() {
                 <p className="text-gray-600">Subtotal</p>
                 <p className="font-medium">{formatCurrency(order.subtotal)}</p>
               </div>
-              {order.tax_amount > 0 && (
+              {(order.tax_amount || 0) > 0 && (
                 <div className="flex justify-between pt-3">
                   <p className="text-gray-600">Tax</p>
-                  <p className="font-medium">{formatCurrency(order.tax_amount)}</p>
+                  <p className="font-medium">{formatCurrency(order.tax_amount || 0)}</p>
                 </div>
               )}
-              {order.shipping_cost > 0 && (
+              {(order.shipping_cost || 0) > 0 && (
                 <div className="flex justify-between pt-3">
                   <p className="text-gray-600">Shipping</p>
-                  <p className="font-medium">{formatCurrency(order.shipping_cost)}</p>
+                  <p className="font-medium">{formatCurrency(order.shipping_cost || 0)}</p>
                 </div>
               )}
               <div className="flex justify-between pt-3">
                 <p className="font-semibold text-lg">Total</p>
-                <p className="font-bold text-lg text-[#FF5A5A]">{formatCurrency(order.grand_total)}</p>
+                <p className="font-bold text-lg text-[#FFD400]">{formatCurrency(order.grand_total)}</p>
               </div>
             </div>
           </Card>
@@ -176,7 +176,7 @@ export default function OrderDetailPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
               >
                 <option value="">Change status...</option>
                 <option value="pending">Pending</option>
@@ -210,7 +210,7 @@ export default function OrderDetailPage() {
                 <p className="text-xs text-gray-500 uppercase tracking-wide">Status</p>
                 <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${
                   order.payment_status === 'paid' ? 'bg-green-100 text-green-800' :
-                  order.payment_status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                  order.payment_status === 'unpaid' ? 'bg-yellow-100 text-yellow-800' :
                   'bg-red-100 text-red-800'
                 }`}>
                   {order.payment_status}
@@ -231,7 +231,7 @@ export default function OrderDetailPage() {
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600 mt-1">
                     <Phone className="w-4 h-4" />
-                    {order.user.phone_number}
+                    {order.user.phone}
                   </div>
                 </div>
               </div>
@@ -242,7 +242,7 @@ export default function OrderDetailPage() {
           {order.delivery_address && (
             <Card title="Delivery Address">
               <div className="flex gap-3">
-                <MapPin className="w-5 h-5 text-[#FF5A5A] flex-shrink-0 mt-1" />
+                <MapPin className="w-5 h-5 text-[#FFD400] flex-shrink-0 mt-1" />
                 <p className="text-gray-700 text-sm">
                   {typeof order.delivery_address === 'object'
                     ? `${order.delivery_address.street}, ${order.delivery_address.city}, ${order.delivery_address.postal_code}`

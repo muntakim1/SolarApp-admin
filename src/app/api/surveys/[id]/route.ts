@@ -32,9 +32,10 @@ async function checkAdmin(supabase: any, userId: string) {
 // GET: Get survey detail
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
@@ -45,7 +46,7 @@ export async function GET(
     const { data, error } = await supabase
       .from('surveys')
       .select('*, users(full_name, email, phone)')
-      .eq('id', params.id)
+      .eq('id', id)
       .single();
 
     if (error) return NextResponse.json({ success: false, error: 'Survey not found' }, { status: 404 });
@@ -59,9 +60,10 @@ export async function GET(
 // PATCH: Update survey
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
@@ -81,7 +83,7 @@ export async function PATCH(
     const { data, error } = await supabase
       .from('surveys')
       .update(updates)
-      .eq('id', params.id)
+      .eq('id', id)
       .select()
       .single();
 

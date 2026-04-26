@@ -80,6 +80,8 @@ export interface Order {
   payment_status: PaymentStatus;
   subtotal: number;
   delivery_fee: number;
+  shipping_cost?: number;
+  tax_amount?: number;
   grand_total: number;
   admin_notes?: string;
   created_at: string;

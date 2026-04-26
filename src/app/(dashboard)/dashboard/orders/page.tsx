@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { ShoppingCart, Search, Filter } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { Badge, getStatusBadgeVariant } from '@/components/Badge';
-import { Order } from '@/types';
+import { OrderDetail } from '@/types';
 import { formatCurrency, formatDate } from '@/utils/format';
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<OrderDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -71,7 +71,7 @@ export default function OrdersPage() {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
               />
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function OrdersPage() {
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
             >
               <option value="">All Statuses</option>
               <option value="pending">Pending</option>
@@ -102,7 +102,7 @@ export default function OrdersPage() {
                 setPaymentFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
             >
               <option value="">All Payments</option>
               <option value="paid">Paid</option>
@@ -123,7 +123,7 @@ export default function OrdersPage() {
       {/* Loading State */}
       {loading && (
         <div className="flex justify-center py-12">
-          <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+          <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
 
@@ -161,7 +161,7 @@ export default function OrdersPage() {
                       )}
                     </td>
                     <td className="py-4 px-4 text-sm text-gray-600">
-                      {formatDate(new Date(order.created_at))}
+                      {formatDate(order.created_at as string)}
                     </td>
                     <td className="py-4 px-4">
                       <Badge variant={getStatusBadgeVariant(order.status)}>
@@ -171,7 +171,7 @@ export default function OrdersPage() {
                     <td className="py-4 px-4">
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                         order.payment_status === 'paid' ? 'bg-green-100 text-green-800' :
-                        order.payment_status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                        order.payment_status === 'unpaid' ? 'bg-yellow-100 text-yellow-800' :
                         'bg-red-100 text-red-800'
                       }`}>
                         {order.payment_status}
@@ -182,7 +182,7 @@ export default function OrdersPage() {
                     </td>
                     <td className="py-4 px-4 text-right">
                       <Link href={`/dashboard/orders/${order.id}`}>
-                        <button className="text-[#FF5A5A] hover:text-[#ff4040] font-medium text-sm hover:underline">
+                        <button className="text-[#FFD400] hover:text-[#E6BE00] font-medium text-sm hover:underline">
                           View →
                         </button>
                       </Link>

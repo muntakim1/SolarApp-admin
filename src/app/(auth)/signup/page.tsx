@@ -66,11 +66,16 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50">
-      <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg border border-gray-100">
+    <div className="flex items-center justify-center min-h-screen bg-[#FFD400] relative overflow-hidden">
+      {/* Decorative background blobs */}
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-white/20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-black/10 rounded-full blur-3xl animate-pulse"></div>
+
+      <div className="w-full max-w-md p-8 my-8 space-y-6 bg-white/40 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/40 relative z-10">
         <div className="text-center">
-          <h1 className="text-3xl font-bold text-gray-900">SolventZ Admin</h1>
-          <p className="mt-2 text-sm text-gray-500">Create an account to manage your dashboard</p>
+          <img src="/logo_transparent.svg" alt="SolventZ Logo" className="h-64 mx-auto mb-1" />
+          <h1 className="text-3xl font-bold text-[#111111]">Admin</h1>
+          <p className="mt-1 text-sm text-[#111111]/70">Create an account to manage your dashboard</p>
         </div>
 
         {error && (
@@ -93,7 +98,7 @@ export default function SignupPage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border rounded-lg focus:ring-[#FF5A5A] focus:border-[#FF5A5A] border-gray-300 outline-none"
+              className="w-full px-3 py-2 mt-1 bg-white/50 backdrop-blur-sm border rounded-lg focus:ring-black focus:border-black border-white/50 outline-none placeholder-[#111111]/40 text-[#111111]"
               placeholder="John Doe"
             />
           </div>
@@ -105,7 +110,7 @@ export default function SignupPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border rounded-lg focus:ring-[#FF5A5A] focus:border-[#FF5A5A] border-gray-300 outline-none"
+              className="w-full px-3 py-2 mt-1 bg-white/50 backdrop-blur-sm border rounded-lg focus:ring-black focus:border-black border-white/50 outline-none placeholder-[#111111]/40 text-[#111111]"
               placeholder="admin@solventz.com"
             />
           </div>
@@ -117,7 +122,7 @@ export default function SignupPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border rounded-lg focus:ring-[#FF5A5A] focus:border-[#FF5A5A] border-gray-300 outline-none"
+              className="w-full px-3 py-2 mt-1 bg-white/50 backdrop-blur-sm border rounded-lg focus:ring-black focus:border-black border-white/50 outline-none placeholder-[#111111]/40 text-[#111111]"
               placeholder="••••••••"
             />
             <p className="mt-1 text-xs text-gray-500">Minimum 8 characters</p>
@@ -130,7 +135,7 @@ export default function SignupPage() {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border rounded-lg focus:ring-[#FF5A5A] focus:border-[#FF5A5A] border-gray-300 outline-none"
+              className="w-full px-3 py-2 mt-1 bg-white/50 backdrop-blur-sm border rounded-lg focus:ring-black focus:border-black border-white/50 outline-none placeholder-[#111111]/40 text-[#111111]"
               placeholder="••••••••"
             />
           </div>
@@ -138,7 +143,7 @@ export default function SignupPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full px-4 py-2 text-white bg-[#FF5A5A] rounded-lg hover:bg-[#ff4040] focus:ring-4 focus:ring-red-200 disabled:opacity-50 transition-colors"
+            className="w-full px-4 py-2 text-white bg-black rounded-lg hover:bg-gray-900 focus:ring-4 focus:ring-black/20 disabled:opacity-50 transition-all font-semibold shadow-lg hover:shadow-xl active:scale-[0.98]"
           >
             {loading ? 'Creating Account...' : 'Sign Up'}
           </button>
@@ -146,7 +151,7 @@ export default function SignupPage() {
 
         <div className="text-center text-sm text-gray-500">
           Already have an account?{' '}
-          <Link href="/login" className="text-[#FF5A5A] hover:underline font-medium">
+          <Link href="/login" className="text-black hover:underline font-bold">
             Sign In
           </Link>
         </div>

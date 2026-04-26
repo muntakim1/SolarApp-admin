@@ -11,6 +11,7 @@ import { formatCurrency } from '@/utils/format';
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -19,8 +20,24 @@ export default function ProductsPage() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  useEffect(() => {
     fetchProducts();
   }, [currentPage, searchTerm, categoryFilter]);
+
+  async function fetchCategories() {
+    try {
+      const response = await fetch('/api/categories');
+      const data = await response.json();
+      if (data.success) {
+        setCategories(data.data);
+      }
+    } catch (err) {
+      console.error('Failed to fetch categories:', err);
+    }
+  }
 
   async function fetchProducts() {
     try {
@@ -95,7 +112,7 @@ export default function ProductsPage() {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
               />
             </div>
           </div>
@@ -105,12 +122,14 @@ export default function ProductsPage() {
               setCategoryFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+            className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
           >
             <option value="">All Categories</option>
-            <option value="cat_1">Solar Panels</option>
-            <option value="cat_2">Inverters</option>
-            <option value="cat_3">Batteries</option>
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.name}
+              </option>
+            ))}
           </select>
         </div>
       </Card>
@@ -125,7 +144,7 @@ export default function ProductsPage() {
       {/* Loading State */}
       {loading && (
         <div className="flex justify-center py-12">
-          <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+          <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
 

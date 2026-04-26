@@ -8,12 +8,15 @@ import { Card } from '@/components/Card';
 import { Button } from '@/components/Button';
 import { Product } from '@/types';
 
-export default function ManageProductPage() {
+import { Suspense } from 'react';
+
+function ManageProductContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const productId = searchParams.get('id');
 
   const [product, setProduct] = useState<Product | null>(null);
+  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
   const [loading, setLoading] = useState(!!productId);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,12 +37,25 @@ export default function ManageProductPage() {
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
+    fetchCategories();
     if (productId) {
       fetchProduct();
     } else {
       setLoading(false);
     }
   }, [productId]);
+
+  async function fetchCategories() {
+    try {
+      const response = await fetch('/api/categories');
+      const data = await response.json();
+      if (data.success) {
+        setCategories(data.data);
+      }
+    } catch (err) {
+      console.error('Failed to fetch categories:', err);
+    }
+  }
 
   async function fetchProduct() {
     try {
@@ -160,7 +176,7 @@ export default function ManageProductPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-12">
-        <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+        <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -169,7 +185,7 @@ export default function ManageProductPage() {
     <div className="space-y-6 max-w-3xl">
       {/* Header */}
       <div>
-        <Link href="/dashboard/products" className="text-[#FF5A5A] hover:text-[#ff4040] font-medium text-sm mb-2 inline-flex items-center gap-2">
+        <Link href="/dashboard/products" className="text-[#FFD400] hover:text-[#E6BE00] font-medium text-sm mb-2 inline-flex items-center gap-2">
           <ArrowLeft className="w-4 h-4" />
           Back to Products
         </Link>
@@ -203,7 +219,7 @@ export default function ManageProductPage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g., 540W Mono Solar Panel"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
                 />
               </div>
 
@@ -215,7 +231,7 @@ export default function ManageProductPage() {
                   value={formData.brand}
                   onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
                   placeholder="e.g., Jinko Solar"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
                 />
               </div>
 
@@ -227,7 +243,7 @@ export default function ManageProductPage() {
                   value={formData.sku}
                   onChange={(e) => setFormData({ ...formData, sku: e.target.value })}
                   placeholder="e.g., SKU-001"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
                 />
               </div>
 
@@ -236,12 +252,14 @@ export default function ManageProductPage() {
                 <select
                   value={formData.category_id}
                   onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
                 >
                   <option value="">Select Category</option>
-                  <option value="cat_1">Solar Panels</option>
-                  <option value="cat_2">Inverters</option>
-                  <option value="cat_3">Batteries</option>
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -255,7 +273,7 @@ export default function ManageProductPage() {
                   value={formData.price}
                   onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                   placeholder="0.00"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
                 />
               </div>
 
@@ -268,7 +286,7 @@ export default function ManageProductPage() {
                   value={formData.stock_quantity}
                   onChange={(e) => setFormData({ ...formData, stock_quantity: e.target.value })}
                   placeholder="100"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
                 />
               </div>
             </div>
@@ -283,7 +301,7 @@ export default function ManageProductPage() {
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="Provide detailed product description..."
               rows={4}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A] resize-none"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400] resize-none"
             />
           </div>
 
@@ -319,7 +337,7 @@ export default function ManageProductPage() {
             {/* Upload Area */}
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 mb-2">Add New Images</label>
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#FF5A5A] transition-colors">
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#FFD400] transition-colors">
                 <input
                   type="file"
                   multiple
@@ -357,7 +375,7 @@ export default function ManageProductPage() {
                   type="button"
                   onClick={uploadImages}
                   disabled={uploading}
-                  className="mt-4 w-full px-4 py-2 bg-[#FF5A5A] text-white rounded-lg hover:bg-[#ff4040] disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-colors"
+                  className="mt-4 w-full px-4 py-2 bg-[#FFD400] text-[#111111] rounded-lg hover:bg-[#E6BE00] disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-colors"
                 >
                   {uploading ? 'Uploading...' : `Upload ${selectedFiles.length} Image(s)`}
                 </button>
@@ -395,5 +413,17 @@ export default function ManageProductPage() {
         </form>
       </Card>
     </div>
+  );
+}
+
+export default function ManageProductPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex justify-center py-12">
+        <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    }>
+      <ManageProductContent />
+    </Suspense>
   );
 }

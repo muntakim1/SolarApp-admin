@@ -7,7 +7,7 @@ import { ArrowLeft, Phone, Mail, MessageCircle } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { Badge, getStatusBadgeVariant } from '@/components/Badge';
 import { Button } from '@/components/Button';
-import { SupportTicket } from '@/types';
+import { SupportTicketDetail } from '@/types';
 import { formatDate } from '@/utils/format';
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -21,7 +21,7 @@ export default function SupportDetailPage() {
   const params = useParams();
   const id = params.id as string;
 
-  const [ticket, setTicket] = useState<SupportTicket | null>(null);
+  const [ticket, setTicket] = useState<SupportTicketDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [resolutionNote, setResolutionNote] = useState('');
@@ -84,7 +84,7 @@ export default function SupportDetailPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-12">
-        <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+        <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -107,14 +107,14 @@ export default function SupportDetailPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <Link href="/dashboard/support" className="text-[#FF5A5A] hover:text-[#ff4040] font-medium text-sm mb-2 inline-flex items-center gap-2">
+          <Link href="/dashboard/support" className="text-[#FFD400] hover:text-[#E6BE00] font-medium text-sm mb-2 inline-flex items-center gap-2">
             <ArrowLeft className="w-4 h-4" />
             Back to Tickets
           </Link>
           <h1 className="text-3xl font-bold text-gray-900 mt-2">{ticket.subject}</h1>
         </div>
         <div className="text-right">
-          <p className="text-sm text-gray-600">Created {formatDate(new Date(ticket.created_at))}</p>
+          <p className="text-sm text-gray-600">Created {formatDate(ticket.created_at as string)}</p>
           <Badge variant={getStatusBadgeVariant(ticket.status)} className="mt-2">
             {ticket.status}
           </Badge>
@@ -145,7 +145,7 @@ export default function SupportDetailPage() {
                 value={resolutionNote}
                 onChange={(e) => setResolutionNote(e.target.value)}
                 placeholder="Add resolution notes..."
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A] font-mono text-sm"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400] font-mono text-sm"
                 rows={6}
               />
               <p className="text-xs text-gray-500">Internal notes only - not visible to customer</p>
@@ -157,7 +157,7 @@ export default function SupportDetailPage() {
             <Card title="Related Order">
               <Link href={`/dashboard/orders/${ticket.order_id}`}>
                 <div className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
-                  <p className="font-medium text-[#FF5A5A]">{ticket.order.order_number}</p>
+                  <p className="font-medium text-[#FFD400]">{ticket.order.order_number}</p>
                   <p className="text-sm text-gray-600 mt-1">Total: ₨ {ticket.order.grand_total.toLocaleString()}</p>
                   <p className="text-sm text-gray-500">Status: {ticket.order.status}</p>
                 </div>
@@ -180,7 +180,7 @@ export default function SupportDetailPage() {
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600 mt-1">
                     <Phone className="w-4 h-4" />
-                    {ticket.user.phone_number}
+                    {ticket.user.phone}
                   </div>
                 </div>
               </div>
@@ -201,7 +201,7 @@ export default function SupportDetailPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
               >
                 <option value="">Change status...</option>
                 <option value="open">Open</option>
@@ -227,16 +227,16 @@ export default function SupportDetailPage() {
           <Card title="Timeline">
             <div className="space-y-4">
               <div className="relative pl-6 pb-4 border-l-2 border-gray-300">
-                <div className="absolute left-0 top-0 w-3 h-3 bg-[#FF5A5A] rounded-full -translate-x-1.5 -translate-y-1.5"></div>
+                <div className="absolute left-0 top-0 w-3 h-3 bg-[#FFD400] rounded-full -translate-x-1.5 -translate-y-1.5"></div>
                 <p className="text-xs text-gray-500">Created</p>
-                <p className="font-medium text-gray-900">{formatDate(new Date(ticket.created_at))}</p>
+                <p className="font-medium text-gray-900">{formatDate(ticket.created_at as string)}</p>
               </div>
 
               {ticket.resolved_at && (
                 <div className="relative pl-6 border-l-2 border-gray-300">
                   <div className="absolute left-0 top-0 w-3 h-3 bg-green-500 rounded-full -translate-x-1.5 -translate-y-1.5"></div>
                   <p className="text-xs text-gray-500">Resolved</p>
-                  <p className="font-medium text-gray-900">{formatDate(new Date(ticket.resolved_at))}</p>
+                  <p className="font-medium text-gray-900">{formatDate(ticket.resolved_at as string)}</p>
                 </div>
               )}
             </div>

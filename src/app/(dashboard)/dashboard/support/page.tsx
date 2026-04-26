@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { LifeBuoy, Filter } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { Badge, getStatusBadgeVariant } from '@/components/Badge';
-import { SupportTicket } from '@/types';
+import { SupportTicketDetail } from '@/types';
 import { formatDate } from '@/utils/format';
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -16,7 +16,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export default function SupportPage() {
-  const [tickets, setTickets] = useState<SupportTicket[]>([]);
+  const [tickets, setTickets] = useState<SupportTicketDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -72,7 +72,7 @@ export default function SupportPage() {
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
             >
               <option value="">All Statuses</option>
               <option value="open">Open</option>
@@ -90,7 +90,7 @@ export default function SupportPage() {
                 setCategoryFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
             >
               <option value="">All Categories</option>
               <option value="product_defect">Product Defect</option>
@@ -112,7 +112,7 @@ export default function SupportPage() {
       {/* Loading State */}
       {loading && (
         <div className="flex justify-center py-12">
-          <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+          <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
 
@@ -159,11 +159,11 @@ export default function SupportPage() {
                       </Badge>
                     </td>
                     <td className="py-4 px-4 text-sm text-gray-600">
-                      {formatDate(new Date(ticket.created_at))}
+                      {formatDate(ticket.created_at as string)}
                     </td>
                     <td className="py-4 px-4 text-right">
                       <Link href={`/dashboard/support/${ticket.id}`}>
-                        <button className="text-[#FF5A5A] hover:text-[#ff4040] font-medium text-sm hover:underline">
+                        <button className="text-[#FFD400] hover:text-[#E6BE00] font-medium text-sm hover:underline">
                           View →
                         </button>
                       </Link>

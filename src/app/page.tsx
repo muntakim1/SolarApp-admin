@@ -4,23 +4,26 @@ import { ArrowRight, BarChart3, Package, ShoppingCart, ClipboardList, LifeBuoy, 
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-[#FFD400] relative overflow-hidden">
+      {/* Decorative background blobs */}
+      <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-white/20 rounded-full blur-[120px] animate-pulse"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-black/5 rounded-full blur-[120px] animate-pulse"></div>
+      <div className="absolute top-[30%] right-[10%] w-[40%] h-[40%] bg-white/10 rounded-full blur-[100px]"></div>
+
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-gray-200 z-50">
+      <nav className="fixed top-0 w-full bg-white/30 backdrop-blur-xl border-b border-white/30 z-50 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-[#FF5A5A] to-[#ff4040] rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold">S</span>
-            </div>
-            <span className="font-bold text-lg text-gray-900">SolventZ Admin</span>
+            <img src="/logo_transparent.svg" alt="SolventZ Logo" className="h-14" />
+            {/* <span className="font-bold text-xl text-[#111111]">SolventZ</span> */}
           </div>
           <div className="flex items-center gap-4">
             <Link href="/dashboard" className="text-gray-600 hover:text-gray-900 text-sm font-medium">
               Dashboard
             </Link>
-            <Link 
+            <Link
               href="/dashboard"
-              className="px-6 py-2 bg-[#FF5A5A] text-white rounded-lg font-medium hover:bg-[#ff4040] transition-colors"
+              className="px-6 py-2 bg-black text-white rounded-lg font-semibold hover:bg-gray-900 transition-all shadow-lg hover:shadow-xl"
             >
               Get Started
             </Link>
@@ -35,45 +38,46 @@ export default function Home() {
             {/* Left Content */}
             <div className="space-y-8">
               <div>
-                <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                  Manage Your Solar Business <span className="text-[#FF5A5A]">Effortlessly</span>
+                <h1 className="text-5xl lg:text-7xl font-extrabold text-[#111111] leading-tight">
+                  Manage Solar <span className="text-white drop-shadow-sm">Effortlessly</span>
                 </h1>
-                <p className="mt-6 text-xl text-gray-600 leading-relaxed">
-                  Complete admin panel for SolventZ. Streamline products, orders, surveys, and support tickets from one powerful dashboard.
+                <p className="mt-6 text-xl text-[#111111]/80 leading-relaxed max-w-lg">
+                  The ultimate command center for SolventZ. Streamline your operations, track growth, and support customers from one beautiful dashboard.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/dashboard" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#FF5A5A] text-white rounded-lg font-semibold hover:bg-[#ff4040] transition-colors hover:shadow-lg">
+                <Link href="/dashboard" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white rounded-xl font-bold hover:bg-gray-900 transition-all hover:shadow-2xl hover:scale-105 active:scale-95">
                   Open Dashboard
                   <ArrowRight className="w-5 h-5" />
                 </Link>
-                <button className="px-8 py-4 border-2 border-gray-300 text-gray-900 rounded-lg font-semibold hover:border-gray-400 hover:bg-gray-50 transition-colors">
-                  View Documentation
+                <button className="px-8 py-4 border-2 border-black/10 bg-white/20 backdrop-blur-md text-[#111111] rounded-xl font-bold hover:bg-white/40 transition-all">
+                  Documentation
                 </button>
               </div>
 
               {/* Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-8 border-t border-gray-200">
+              <div className="grid grid-cols-3 gap-8 pt-10 border-t border-black/10">
                 <div>
-                  <div className="text-3xl font-bold text-[#FF5A5A]">9</div>
-                  <div className="text-sm text-gray-600">Pages Built</div>
+                  <div className="text-4xl font-black text-[#111111]">9</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#111111]/60 mt-1">Pages</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-[#FF5A5A]">11</div>
-                  <div className="text-sm text-gray-600">API Endpoints</div>
+                  <div className="text-4xl font-black text-[#111111]">11</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#111111]/60 mt-1">Endpoints</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-[#FF5A5A]">100%</div>
-                  <div className="text-sm text-gray-600">Type Safe</div>
+                  <div className="text-4xl font-black text-[#111111]">100%</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#111111]/60 mt-1">Type Safe</div>
                 </div>
               </div>
             </div>
 
             {/* Right Visual */}
             <div className="relative hidden lg:block">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FF5A5A] to-[#ff4040] rounded-2xl opacity-10 blur-2xl"></div>
-              <div className="relative bg-white rounded-2xl shadow-2xl p-8 border border-gray-200">
+              <div className="absolute inset-0 bg-white/20 rounded-3xl blur-3xl"></div>
+              <div className="relative bg-white/40 backdrop-blur-2xl rounded-3xl shadow-2xl p-10 border border-white/50">
+
                 <div className="space-y-6">
                   {/* Dashboard Preview Cards */}
                   <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg">
@@ -122,8 +126,8 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Feature 1 */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-[#FF5A5A] transition-colors">
-              <div className="w-12 h-12 bg-[#FF5A5A] rounded-lg flex items-center justify-center text-white mb-4">
+            <div className="p-8 bg-white/30 backdrop-blur-xl rounded-2xl border border-white/40 hover:bg-white/50 transition-all hover:scale-105 group cursor-pointer shadow-lg">
+              <div className="w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <Package className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Product Management</h3>
@@ -131,8 +135,8 @@ export default function Home() {
             </div>
 
             {/* Feature 2 */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-[#FF5A5A] transition-colors">
-              <div className="w-12 h-12 bg-[#FF5A5A] rounded-lg flex items-center justify-center text-white mb-4">
+            <div className="p-8 bg-white/30 backdrop-blur-xl rounded-2xl border border-white/40 hover:bg-white/50 transition-all hover:scale-105 group cursor-pointer shadow-lg">
+              <div className="w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <ShoppingCart className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Order Tracking</h3>
@@ -140,8 +144,8 @@ export default function Home() {
             </div>
 
             {/* Feature 3 */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-[#FF5A5A] transition-colors">
-              <div className="w-12 h-12 bg-[#FF5A5A] rounded-lg flex items-center justify-center text-white mb-4">
+            <div className="p-8 bg-white/30 backdrop-blur-xl rounded-2xl border border-white/40 hover:bg-white/50 transition-all hover:scale-105 group cursor-pointer shadow-lg">
+              <div className="w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <ClipboardList className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Survey Management</h3>
@@ -149,8 +153,8 @@ export default function Home() {
             </div>
 
             {/* Feature 4 */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-[#FF5A5A] transition-colors">
-              <div className="w-12 h-12 bg-[#FF5A5A] rounded-lg flex items-center justify-center text-white mb-4">
+            <div className="p-8 bg-white/30 backdrop-blur-xl rounded-2xl border border-white/40 hover:bg-white/50 transition-all hover:scale-105 group cursor-pointer shadow-lg">
+              <div className="w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <LifeBuoy className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Support Tickets</h3>
@@ -158,8 +162,8 @@ export default function Home() {
             </div>
 
             {/* Feature 5 */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-[#FF5A5A] transition-colors">
-              <div className="w-12 h-12 bg-[#FF5A5A] rounded-lg flex items-center justify-center text-white mb-4">
+            <div className="p-8 bg-white/30 backdrop-blur-xl rounded-2xl border border-white/40 hover:bg-white/50 transition-all hover:scale-105 group cursor-pointer shadow-lg">
+              <div className="w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <BarChart3 className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Analytics Dashboard</h3>
@@ -167,8 +171,8 @@ export default function Home() {
             </div>
 
             {/* Feature 6 */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-[#FF5A5A] transition-colors">
-              <div className="w-12 h-12 bg-[#FF5A5A] rounded-lg flex items-center justify-center text-white mb-4">
+            <div className="p-8 bg-white/30 backdrop-blur-xl rounded-2xl border border-white/40 hover:bg-white/50 transition-all hover:scale-105 group cursor-pointer shadow-lg">
+              <div className="w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <Zap className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Smart Filters</h3>
@@ -176,8 +180,8 @@ export default function Home() {
             </div>
 
             {/* Feature 7 */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-[#FF5A5A] transition-colors">
-              <div className="w-12 h-12 bg-[#FF5A5A] rounded-lg flex items-center justify-center text-white mb-4">
+            <div className="p-8 bg-white/30 backdrop-blur-xl rounded-2xl border border-white/40 hover:bg-white/50 transition-all hover:scale-105 group cursor-pointer shadow-lg">
+              <div className="w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <Users className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">User Management</h3>
@@ -185,8 +189,8 @@ export default function Home() {
             </div>
 
             {/* Feature 8 */}
-            <div className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 hover:border-[#FF5A5A] transition-colors">
-              <div className="w-12 h-12 bg-[#FF5A5A] rounded-lg flex items-center justify-center text-white mb-4">
+            <div className="p-8 bg-white/30 backdrop-blur-xl rounded-2xl border border-white/40 hover:bg-white/50 transition-all hover:scale-105 group cursor-pointer shadow-lg">
+              <div className="w-12 h-12 bg-black text-white rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
                 <ArrowRight className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Responsive Design</h3>
@@ -206,9 +210,9 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Module Cards */}
-            <div className="bg-white rounded-xl p-8 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+            <div className="bg-white/40 backdrop-blur-xl rounded-2xl p-8 border border-white/40 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
               <div className="flex items-start gap-4">
-                <div className="w-16 h-16 bg-gradient-to-br from-[#FF5A5A] to-[#ff4040] rounded-xl flex items-center justify-center text-white flex-shrink-0">
+                <div className="w-16 h-16 bg-black rounded-2xl flex items-center justify-center text-white flex-shrink-0 shadow-lg">
                   <Package className="w-8 h-8" />
                 </div>
                 <div className="flex-1">
@@ -279,16 +283,17 @@ export default function Home() {
 
       {/* CTA Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-gradient-to-r from-[#FF5A5A] to-[#ff4040] rounded-2xl p-12 text-center text-white">
-            <h2 className="text-4xl font-bold mb-4">Ready to Get Started?</h2>
-            <p className="text-xl opacity-90 mb-8">
+        <div className="max-w-5xl mx-auto">
+          <div className="bg-black rounded-[2rem] p-16 text-center text-white shadow-2xl relative overflow-hidden group">
+            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#FFD400]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <h2 className="text-5xl font-black mb-6 relative z-10">Power Up Your Business</h2>
+            <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto relative z-10">
               Everything is already set up and ready to use. Access your dashboard now and start managing your solar business.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link 
+              <Link
                 href="/dashboard"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#FF5A5A] rounded-lg font-semibold hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-10 py-5 bg-[#FFD400] text-black rounded-xl font-bold hover:bg-[#E6BE00] transition-all hover:scale-105 active:scale-95 shadow-xl"
               >
                 Open Dashboard
                 <ArrowRight className="w-5 h-5" />
@@ -307,10 +312,8 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-br from-[#FF5A5A] to-[#ff4040] rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold">S</span>
-                </div>
-                <span className="font-bold text-white">SolventZ Admin</span>
+                <img src="/logo.svg" alt="SolventZ Logo" className="h-16" />
+                <span className="font-bold text-[#FFD400]"> Admin</span>
               </div>
               <p className="text-sm">Your complete solar business management platform.</p>
             </div>
@@ -341,7 +344,7 @@ export default function Home() {
           </div>
           <div className="border-t border-gray-800 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center text-sm">
-              <p>&copy; 2026 SolventZ. All rights reserved.</p>
+              <p>&copy; 2026 Solvent. All rights reserved.</p>
               <div className="flex gap-6 mt-4 md:mt-0">
                 <a href="#" className="hover:text-white transition-colors">Privacy</a>
                 <a href="#" className="hover:text-white transition-colors">Terms</a>

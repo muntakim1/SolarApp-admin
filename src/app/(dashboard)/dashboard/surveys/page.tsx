@@ -65,7 +65,7 @@ export default function SurveysPage() {
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
             >
               <option value="">All Statuses</option>
               <option value="new">New</option>
@@ -84,7 +84,7 @@ export default function SurveysPage() {
                 setPropertyFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
             >
               <option value="">All Types</option>
               <option value="residential">Residential</option>
@@ -105,7 +105,7 @@ export default function SurveysPage() {
       {/* Loading State */}
       {loading && (
         <div className="flex justify-center py-12">
-          <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+          <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
 
@@ -138,7 +138,7 @@ export default function SurveysPage() {
                     </div>
                     <div className="text-gray-600">
                       <p className="text-xs text-gray-500 uppercase tracking-wide">Requested</p>
-                      <p className="font-medium">{formatDate(new Date(survey.created_at))}</p>
+                      <p className="font-medium">{formatDate(survey.created_at as string)}</p>
                     </div>
                   </div>
 
@@ -150,7 +150,7 @@ export default function SurveysPage() {
 
                   {survey.scheduled_at && (
                     <div className="mt-3 p-2 bg-green-50 rounded text-sm font-medium text-green-700">
-                      ✓ Scheduled: {formatDate(new Date(survey.scheduled_at))}
+                      ✓ Scheduled: {formatDate(survey.scheduled_at as string)}
                     </div>
                   )}
 
@@ -174,7 +174,7 @@ export default function SurveysPage() {
                 {/* Action Button */}
                 <div className="flex-shrink-0">
                   <Link href={`/dashboard/surveys/${survey.id}`}>
-                    <button className="inline-flex items-center gap-2 px-4 py-2 bg-[#FF5A5A] text-white rounded-lg hover:bg-[#ff4040] transition-colors font-medium text-sm">
+                    <button className="inline-flex items-center gap-2 px-4 py-2 bg-[#FFD400] text-[#111111] rounded-lg hover:bg-[#E6BE00] transition-colors font-medium text-sm">
                       <Eye className="w-4 h-4" />
                       View Details
                     </button>

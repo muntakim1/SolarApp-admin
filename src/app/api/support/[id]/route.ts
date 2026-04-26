@@ -32,9 +32,10 @@ async function checkStaff(supabase: any, userId: string) {
 // GET: Get ticket detail
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
@@ -45,7 +46,7 @@ export async function GET(
     const { data, error } = await supabase
       .from('support_tickets')
       .select('*, user:user_id(full_name, email, phone), assigned_to(full_name, email), orders(order_number)')
-      .eq('id', params.id)
+      .eq('id', id)
       .single();
 
     if (error) return NextResponse.json({ success: false, error: 'Ticket not found' }, { status: 404 });
@@ -59,9 +60,10 @@ export async function GET(
 // PATCH: Update ticket
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
@@ -80,7 +82,7 @@ export async function PATCH(
     const { data, error } = await supabase
       .from('support_tickets')
       .update(updates)
-      .eq('id', params.id)
+      .eq('id', id)
       .select()
       .single();
 

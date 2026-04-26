@@ -19,8 +19,8 @@ export function Button({
     'inline-flex items-center justify-center font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants = {
-    primary: 'bg-[#FF5A5A] text-white hover:bg-[#E63946] disabled:hover:bg-[#FF5A5A]',
-    secondary: 'border border-[#FF5A5A] text-[#FF5A5A] bg-transparent hover:bg-[#FFF0F0]',
+    primary: 'bg-[#FFD400] text-[#111111] hover:bg-[#CCAA00] disabled:hover:bg-[#FFD400]',
+    secondary: 'border border-[#FFD400] text-[#FFD400] bg-transparent hover:bg-[#FFF0F0]',
     danger: 'bg-[#FF3B30] text-white hover:bg-[#CC2E26]',
     ghost: 'text-[#555555] hover:bg-gray-100',
   };

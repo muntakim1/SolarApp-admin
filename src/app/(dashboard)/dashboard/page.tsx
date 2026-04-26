@@ -3,15 +3,28 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Card } from '@/components/Card';
-import { Badge, getStatusBadgeVariant } from '@/components/Badge';
-import { Button } from '@/components/Button';
 import { DashboardMetrics } from '@/types';
 import { formatCurrency } from '@/utils/format';
+import { useNotification } from '@/context/NotificationContext';
 
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { addNotification } = useNotification();
+
+  const triggerTestNotification = () => {
+    addNotification({
+      type: 'alert',
+      category: 'support',
+      title: '🔔 Test Notification',
+      message: 'This is a test notification to verify the system is working!',
+      action: {
+        label: 'View Logs',
+        href: '/dashboard',
+      },
+    });
+  };
 
   useEffect(() => {
     async function fetchMetrics() {
@@ -37,7 +50,7 @@ export default function DashboardPage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
-          <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+          <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
           <p className="mt-4 text-gray-600">Loading dashboard...</p>
         </div>
       </div>
@@ -57,9 +70,17 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600 mt-1">Welcome to SolventZ Admin Panel</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+          <p className="text-gray-600 mt-1">Welcome to Admin Panel</p>
+        </div>
+        <button
+          onClick={triggerTestNotification}
+          className="px-4 py-2 bg-gray-900 text-[#FFD400] rounded-lg font-medium hover:bg-gray-800 transition-colors"
+        >
+          Send Test Notification
+        </button>
       </div>
 
       {/* Primary Metrics */}
@@ -232,9 +253,9 @@ function QuickActionButton({
 }) {
   return (
     <Link href={href}>
-      <div className="p-4 bg-white border border-gray-200 rounded-lg hover:border-[#FF5A5A] hover:shadow-md transition-all cursor-pointer group">
+      <div className="p-4 bg-white border border-gray-200 rounded-lg hover:border-[#FFD400] hover:shadow-md transition-all cursor-pointer group">
         <div className="text-3xl mb-2">{icon}</div>
-        <p className="font-semibold text-gray-900 group-hover:text-[#FF5A5A]">{label}</p>
+        <p className="font-semibold text-gray-900 group-hover:text-[#FFD400]">{label}</p>
         <p className="text-xs text-gray-500 mt-1">{description}</p>
       </div>
     </Link>

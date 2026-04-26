@@ -32,9 +32,10 @@ async function checkAdmin(supabase: any, userId: string) {
 // GET: Get order detail with items
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
@@ -46,7 +47,7 @@ export async function GET(
     const { data: order, error: orderError } = await supabase
       .from('orders')
       .select('*, users(full_name, email, phone, city)')
-      .eq('id', params.id)
+      .eq('id', id)
       .single();
 
     if (orderError) return NextResponse.json({ success: false, error: 'Order not found' }, { status: 404 });
@@ -55,7 +56,7 @@ export async function GET(
     const { data: items, error: itemsError } = await supabase
       .from('order_items')
       .select('*')
-      .eq('order_id', params.id);
+      .eq('order_id', id);
 
     if (itemsError) throw itemsError;
 
@@ -68,9 +69,10 @@ export async function GET(
 // PATCH: Update order or order status
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
@@ -90,7 +92,7 @@ export async function PATCH(
     const { data, error } = await supabase
       .from('orders')
       .update(updates)
-      .eq('id', params.id)
+      .eq('id', id)
       .select()
       .single();
 

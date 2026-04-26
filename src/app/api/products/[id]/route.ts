@@ -39,9 +39,10 @@ async function checkAdmin(supabase: any, userId: string) {
 // GET: Get single product
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -57,7 +58,7 @@ export async function GET(
     const { data, error } = await supabase
       .from('products')
       .select('*')
-      .eq('id', params.id)
+      .eq('id', id)
       .eq('is_deleted', false)
       .single();
 
@@ -74,9 +75,10 @@ export async function GET(
 // PATCH: Update product
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -99,7 +101,7 @@ export async function PATCH(
     const { data, error } = await supabase
       .from('products')
       .update(updates)
-      .eq('id', params.id)
+      .eq('id', id)
       .select()
       .single();
 
@@ -116,9 +118,10 @@ export async function PATCH(
 // DELETE: Soft delete product
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const supabase = await getAdminSupabase();
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -134,7 +137,7 @@ export async function DELETE(
     const { data, error } = await supabase
       .from('products')
       .update({ is_deleted: true })
-      .eq('id', params.id)
+      .eq('id', id)
       .select()
       .single();
 

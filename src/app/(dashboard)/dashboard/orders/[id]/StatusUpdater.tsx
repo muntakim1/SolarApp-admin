@@ -51,7 +51,7 @@ export function OrderStatusUpdater({ orderId, currentStatus, currentPaymentStatu
             value={status}
             disabled={saving}
             onChange={(e) => handleStatusChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-[#FF5A5A] focus:border-[#FF5A5A] outline-none"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-[#FFD400] focus:border-[#FFD400] outline-none"
           >
             {ORDER_STATUSES.map((s) => (
               <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>
@@ -64,7 +64,7 @@ export function OrderStatusUpdater({ orderId, currentStatus, currentPaymentStatu
             value={paymentStatus}
             disabled={saving}
             onChange={(e) => handlePaymentChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-[#FF5A5A] focus:border-[#FF5A5A] outline-none"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-[#FFD400] focus:border-[#FFD400] outline-none"
           >
             {PAYMENT_STATUSES.map((s) => (
               <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>

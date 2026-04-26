@@ -7,14 +7,14 @@ import { ArrowLeft, Calendar, Phone, Mail, MapPin, TrendingUp } from 'lucide-rea
 import { Card } from '@/components/Card';
 import { Badge, getStatusBadgeVariant } from '@/components/Badge';
 import { Button } from '@/components/Button';
-import { Survey } from '@/types';
+import { SurveyWithUser } from '@/types';
 import { formatCurrency, formatDate } from '@/utils/format';
 
 export default function SurveyDetailPage() {
   const params = useParams();
   const id = params.id as string;
 
-  const [survey, setSurvey] = useState<Survey | null>(null);
+  const [survey, setSurvey] = useState<SurveyWithUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [quoteAmount, setQuoteAmount] = useState('');
@@ -86,7 +86,7 @@ export default function SurveyDetailPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-12">
-        <div className="inline-block w-8 h-8 border-4 border-[#FF5A5A] border-t-transparent rounded-full animate-spin"></div>
+        <div className="inline-block w-8 h-8 border-4 border-[#FFD400] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -109,14 +109,14 @@ export default function SurveyDetailPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <Link href="/dashboard/surveys" className="text-[#FF5A5A] hover:text-[#ff4040] font-medium text-sm mb-2 inline-flex items-center gap-2">
+          <Link href="/dashboard/surveys" className="text-[#FFD400] hover:text-[#E6BE00] font-medium text-sm mb-2 inline-flex items-center gap-2">
             <ArrowLeft className="w-4 h-4" />
             Back to Surveys
           </Link>
           <h1 className="text-3xl font-bold text-gray-900 mt-2">{survey.full_name}</h1>
         </div>
         <div className="text-right">
-          <p className="text-sm text-gray-600">Submitted {formatDate(new Date(survey.created_at))}</p>
+          <p className="text-sm text-gray-600">Submitted {formatDate(survey.created_at as string)}</p>
           <Badge variant={getStatusBadgeVariant(survey.status)} className="mt-2">
             {survey.status}
           </Badge>
@@ -140,7 +140,7 @@ export default function SurveyDetailPage() {
               <div className="md:col-span-2">
                 <p className="text-xs text-gray-500 uppercase tracking-wide mb-2">Address</p>
                 <div className="flex gap-2 text-gray-700">
-                  <MapPin className="w-5 h-5 text-[#FF5A5A] flex-shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#FFD400] flex-shrink-0 mt-0.5" />
                   <p>{survey.address}</p>
                 </div>
               </div>
@@ -157,12 +157,12 @@ export default function SurveyDetailPage() {
                   <p className="text-gray-900">{survey.phone}</p>
                 </div>
               </div>
-              {survey.email && (
+              {survey.user?.email && (
                 <div className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-gray-400" />
                   <div>
                     <p className="text-xs text-gray-500 uppercase tracking-wide">Email</p>
-                    <p className="text-gray-900">{survey.email}</p>
+                    <p className="text-gray-900">{survey.user?.email}</p>
                   </div>
                 </div>
               )}
@@ -175,7 +175,7 @@ export default function SurveyDetailPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <p className="text-xs text-gray-500 uppercase tracking-wide mb-2">Quote Amount</p>
-                  <p className="text-2xl font-bold text-[#FF5A5A]">{formatCurrency(survey.quote_details.quote_amount)}</p>
+                  <p className="text-2xl font-bold text-[#FFD400]">{formatCurrency(survey.quote_details.quote_amount)}</p>
                 </div>
                 {survey.quote_details.system_size && (
                   <div>
@@ -194,16 +194,16 @@ export default function SurveyDetailPage() {
           <Card title="Timeline">
             <div className="space-y-4">
               <div className="relative pl-6 pb-4 border-l-2 border-gray-300">
-                <div className="absolute left-0 top-0 w-3 h-3 bg-[#FF5A5A] rounded-full -translate-x-1.5 -translate-y-1.5"></div>
+                <div className="absolute left-0 top-0 w-3 h-3 bg-[#FFD400] rounded-full -translate-x-1.5 -translate-y-1.5"></div>
                 <p className="text-xs text-gray-500">Submitted</p>
-                <p className="font-medium text-gray-900">{formatDate(new Date(survey.created_at))}</p>
+                <p className="font-medium text-gray-900">{formatDate(survey.created_at as string)}</p>
               </div>
 
               {survey.scheduled_at && (
                 <div className="relative pl-6 pb-4 border-l-2 border-gray-300">
                   <div className="absolute left-0 top-0 w-3 h-3 bg-blue-500 rounded-full -translate-x-1.5 -translate-y-1.5"></div>
                   <p className="text-xs text-gray-500">Scheduled</p>
-                  <p className="font-medium text-gray-900">{formatDate(new Date(survey.scheduled_at))}</p>
+                  <p className="font-medium text-gray-900">{formatDate(survey.scheduled_at as string)}</p>
                 </div>
               )}
 
@@ -228,7 +228,7 @@ export default function SurveyDetailPage() {
                     value={systemSize}
                     onChange={(e) => setSystemSize(e.target.value)}
                     placeholder="e.g., 5"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
                   />
                 </div>
                 <div>
@@ -238,7 +238,7 @@ export default function SurveyDetailPage() {
                     value={quoteAmount}
                     onChange={(e) => setQuoteAmount(e.target.value)}
                     placeholder="Enter amount"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FF5A5A]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#FFD400]"
                   />
                 </div>
                 <Button

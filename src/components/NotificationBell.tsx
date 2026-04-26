@@ -30,7 +30,7 @@ export function NotificationBell() {
       {/* Bell Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+        className="relative p-2 text-[#111111] hover:bg-black/10 rounded-lg transition-colors"
       >
         <Bell className="w-6 h-6" />
         {unreadCount > 0 && (
@@ -109,7 +109,7 @@ export function NotificationBell() {
                         {notification.action && (
                           <Link
                             href={notification.action.href}
-                            className="inline-block mt-2 text-xs font-semibold text-[#FF5A5A] hover:text-[#ff4040]"
+                            className="inline-block mt-2 text-xs font-semibold text-[#FFD400] hover:text-[#E6BE00]"
                             onClick={(e) => {
                               e.stopPropagation();
                               setIsOpen(false);
